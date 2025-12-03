@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTACCO - Alternate Accommodation | New Generation Living Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ffffff;
+            --secondary: #8c53ff;
+            --secondary-dark: #6a3ad1;
+            --accent: #00ff9d;
+            --dark-bg: #000000;
+            --dark-card: #111111;
+            --border: #333333;
+            --text-light: #aaaaaa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            height: 60px;
+            width: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+            box-shadow: 0 0 20px rgba(140, 83, 255, 0.3);
+        }
+        
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+        
+        .whatsapp-cta {
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(140, 83, 255, 0.3);
+        }
+        
+        .whatsapp-cta:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(140, 83, 255, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: radial-gradient(circle at center, #111111 0%, #000000 70%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%238c53ff" opacity="0.1"/></svg>');
+            background-size: 10px 10px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            text-shadow: 0 0 20px rgba(140, 83, 255, 0.5);
+            font-weight: 800;
+        }
+        
+        .hero h1 span {
+            color: var(--accent);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-light);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: #080808;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 30px rgba(140, 83, 255, 0.15);
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* Real Estate Ecosystem Section */
+        .ecosystem {
+            padding: 80px 0;
+            background-color: #000000;
+        }
+        
+        .ecosystem-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .ecosystem-text h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .ecosystem-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .ecosystem-list {
+            list-style-type: none;
+        }
+        
+        .ecosystem-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+        }
+        
+        .ecosystem-list li:before {
+            content: '✓';
+            color: var(--accent);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .ecosystem-image {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(140, 83, 255, 0.2);
+        }
+        
+        /* Form Section */
+        .form-section {
+            padding: 80px 0;
+            background-color: #080808;
+        }
+        
+        .form-container {
+            background-color: var(--dark-card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-container h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .form-container > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background-color: #1a1a1a;
+            color: var(--primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(140, 83, 255, 0.3);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            padding: 10px 15px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 10px;
+            width: auto;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--secondary), var(--secondary-dark));
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(140, 83, 255, 0.3);
+        }
+        
+        /* WhatsApp Integration */
+        .whatsapp-integration {
+            padding: 40px 0;
+            background-color: #000000;
+            text-align: center;
+        }
+        
+        .whatsapp-box {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+        }
+        
+        .whatsapp-box h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .whatsapp-box p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .whatsapp-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style-type: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .ecosystem-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-item {
+                min-width: 150px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .checkbox-group {
+                flex-direction: column;
+            }
+            
+            .checkbox-item {
+                width: 100%;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">A</div>
+                    <div class="logo-text">
+                        <h1>ALTACCO</h1>
+                        <p>ALTERNATE ACCOMMODATION</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/919970017380?text=Hello%20ALTACCO%2C%20I'm%20interested%20in%20your%20services" class="whatsapp-cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Contact on WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>REDEFINING THE <span>RENTED SPACE</span> ECOSYSTEM</h1>
+                <p class="hero-subtitle">First of its kind focused for New Generation Living Eco System</p>
+                <p>ALTACCO is revolutionizing how properties connect people through innovative technology and visionary collaboration. Step into the future of alternate accommodation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose ALTACCO?</h2>
+                <p>Experience the next generation of rented accommodation with our innovative ecosystem</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Keyless Living</h3>
+                    <p>IoT-powered smart homes with keyless entry systems for seamless, secure access to your accommodation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Connected Ecosystem</h3>
+                    <p>Integration of AI, blockchain, and IoT to create hyper-connected living spaces that adapt to your needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Focused</h3>
+                    <p>Co-living hubs and founder villages designed to foster collaboration and community among residents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Estate Ecosystem Section -->
+    <section class="ecosystem">
+        <div class="container">
+            <div class="ecosystem-content">
+                <div class="ecosystem-text">
+                    <h2>ALTACCO Real Estate Ecosystem</h2>
+                    <p>Welcome to ALTACCO's exclusive network of visionary real estate pioneers committed to building futuristic, keyless ecosystems that democratize luxury living.</p>
+                    <ul class="ecosystem-list">
+                        <li>IoT-powered Smart Homes and Hostels</li>
+                        <li>Co-living Hubs and Community Villages</li>
+                        <li>Innovation Spaces for the New Generation</li>
+                        <li>AI, blockchain, and IoT integration</li>
+                        <li>Seamless, secure, hyper-connected living</li>
+                        <li>Global collaboration opportunities</li>
+                    </ul>
+                </div>
+                <div class="ecosystem-image">
+                    FUTURE OF<br>ALTERNATE<br>ACCOMMODATION
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Join the ALTACCO Revolution</h2>
+                <p>Fill this form and your details will be sent directly to our team via WhatsApp</p>
+                
+                <form id="altaccoForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" placeholder="John Carter" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Your Role *</label>
+                        <select id="role" required>
+                            <option value="">Select your role</option>
+                            <option value="tenant">Tenant / Looking for Accommodation</option>
+                            <option value="property_owner">Property Owner</option>
+                            <option value="investor">Investor / JV Partner</option>
+                            <option value="student">Student</option>
+                            <option value="professional">Working Professional</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="accommodation_type">Type of Accommodation Interested In</label>
+                        <select id="accommodation_type">
+                            <option value="">Select accommodation type</option>
+                            <option value="shared_hostel">Shared Hostel / PG</option>
+                            <option value="studio_apartment">Studio Apartment</option>
+                            <option value="co_living">Co-living Space</option>
+                            <option value="full_apartment">Full Apartment</option>
+                            <option value="villa">Villa / Independent House</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Preferred Location *</label>
+                            <input type="text" id="location" placeholder="City, Area" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget Range (Monthly)</label>
+                            <select id="budget">
+                                <option value="">Select budget range</option>
+                                <option value="5-10k">₹5,000 - ₹10,000</option>
+                                <option value="10-20k">₹10,000 - ₹20,000</option>
+                                <option value="20-30k">₹20,000 - ₹30,000</option>
+                                <option value="30-50k">₹30,000 - ₹50,000</option>
+                                <option value="50k+">₹50,000+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Services / Features You're Interested In</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_smart" name="services" value="Smart Home Features">
+                                <label for="service_smart">Smart Home Features</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_furnished" name="services" value="Fully Furnished">
+                                <label for="service_furnished">Fully Furnished</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_community" name="services" value="Community Living">
+                                <label for="service_community">Community Living</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_allinclusive" name="services" value="All-Inclusive Rent">
+                                <label for="service_allinclusive">All-Inclusive Rent</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeline">When do you plan to move in?</label>
+                        <select id="timeline">
+                            <option value="">Select timeline</option>
+                            <option value="immediately">Immediately</option>
+                            <option value="1_month">Within 1 month</option>
+                            <option value="3_months">Within 3 months</option>
+                            <option value="6_months">Within 6 months</option>
+                            <option value="just_browsing">Just browsing for now</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Requirements / Message</label>
+                        <textarea id="message" rows="4" placeholder="Tell us about your specific needs or any special requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i> Submit & Send to WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Integration -->
+    <section class="whatsapp-integration">
+        <div class="container">
+            <div class="whatsapp-box">
+                <h3>Direct WhatsApp Connection</h3>
+                <p>Your form submission will be automatically sent to our dedicated ALTACCO team via WhatsApp for immediate attention.</p>
+                <a href="https://wa.me/919970017380" class="whatsapp-number" target="_blank">
+                    <i class="fab fa-whatsapp"></i> +91 99700 17380
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ALTACCO</h3>
+                    <p>Redefining the rented space ecosystem with futuristic, connected living solutions for the new generation.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#ecosystem">Our Ecosystem</a></li>
+                        <li><a href="#form">Join Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 99700 17380</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp Only</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ALTACCO - Alternate Accommodation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('altaccoForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const role = document.getElementById('role').value;
+                const accommodationType = document.getElementById('accommodation_type').value;
+                const location = document.getElementById('location').value;
+                const budget = document.getElementById('budget').value;
+                const timeline = document.getElementById('timeline').value;
+                const message = document.getElementById('message').value;
+                
+                // Get selected services
+                const serviceCheckboxes = document.querySelectorAll('input[name="services"]:checked');
+                const services = Array.from(serviceCheckboxes).map(cb => cb.value).join(', ');
+                
+                // Create WhatsApp message
+                let whatsappMessage = `*NEW ALTACCO ENQUIRY*%0A%0A`;
+                whatsappMessage += `*Name:* ${name}%0A`;
+                whatsappMessage += `*Email:* ${email}%0A`;
+                whatsappMessage += `*Phone:* ${phone}%0A`;
+                whatsappMessage += `*Role:* ${role}%0A`;
+                
+                if (accommodationType) {
+                    whatsappMessage += `*Accommodation Type:* ${accommodationType}%0A`;
+                }
+                
+                whatsappMessage += `*Preferred Location:* ${location}%0A`;
+                
+                if (budget) {
+                    whatsappMessage += `*Budget Range:* ${budget}%0A`;
+                }
+                
+                if (services) {
+                    whatsappMessage += `*Services Interested:* ${services}%0A`;
+                }
+                
+                if (timeline) {
+                    whatsappMessage += `*Move-in Timeline:* ${timeline}%0A`;
+                }
+                
+                if (message) {
+                    whatsappMessage += `*Additional Message:* ${message}%0A`;
+                }
+                
+                whatsappMessage += `%0A---%0A*Sent via ALTACCO Website Form*`;
+                
+                // Open WhatsApp with the message
+                const whatsappURL = `https://wa.me/919970017380?text=${whatsappMessage}`;
+                window.open(whatsappURL, '_blank');
+                
+                // Show confirmation message
+                alert('Thank you for your interest! Your details are being sent to our ALTACCO team via WhatsApp.');
+                
+                // Reset form
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
